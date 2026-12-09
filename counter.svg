@@ -4,41 +4,93 @@
      viewBox="0 0 440 180">
 
   <defs>
-    <linearGradient id="bg" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
+
+    <!-- Основной фон -->
+    <linearGradient id="bg"
+        x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#30213f"/>
+      <stop offset="50%" stop-color="#241a32"/>
+      <stop offset="100%" stop-color="#1c1526"/>
     </linearGradient>
+
+    <!-- Градиент числа пользователей -->
+    <linearGradient id="number"
+        x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0e5ff"/>
+      <stop offset="100%" stop-color="#a58bbf"/>
+    </linearGradient>
+
+    <!-- Декоративные разделители -->
+    <linearGradient id="line">
+      <stop offset="0%" stop-color="#59416f"
+            stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#a58bbf"/>
+      <stop offset="100%" stop-color="#59416f"
+            stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Мягкое свечение в центре -->
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#9070ba"
+            stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#9070ba"
+            stop-opacity="0"/>
+    </radialGradient>
+
   </defs>
 
+  <!-- Фон -->
   <rect x="1" y="1" width="438" height="178"
-        fill="url(#bg)" fill-opacity="0.85"
-        stroke="#8997a7"/>
+        fill="url(#bg)" stroke="#a58bbf"/>
 
-  <rect x="5" y="5" width="430" height="170"
-        fill="none" stroke="#9aa5b4"/>
+  <!-- Внутренняя рамка -->
+  <rect x="6" y="6" width="428" height="168"
+        fill="none" stroke="#59416f"/>
 
+  <!-- Центральное свечение -->
+  <ellipse cx="220" cy="90" rx="150" ry="75"
+           fill="url(#glow)"/>
+
+  <!-- Декоративные углы -->
+  <g stroke="#a58bbf" fill="none">
+    <path d="M30 12 H12 V30"/>
+    <path d="M410 12 H428 V30"/>
+    <path d="M30 168 H12 V150"/>
+    <path d="M410 168 H428 V150"/>
+  </g>
+
+  <!-- Текст -->
   <g font-family="Georgia, serif"
-     text-anchor="middle" fill="#435466">
+     text-anchor="middle" fill="#e2d6ef">
 
+    <!-- Заголовок -->
     <text x="220" y="28" font-size="13"
           font-weight="bold" letter-spacing="2">
       ✦ SPACETEN STATISTICS ✦
     </text>
 
-    <path d="M25 42 H415" stroke="#9aa5b4"/>
+    <path d="M25 42 H415"
+          stroke="url(#line)"/>
 
+    <!-- Количество пользователей -->
     <text x="220" y="98" font-size="48"
-          font-weight="bold">1514</text>
+          font-weight="bold" fill="url(#number)">
+      1544
+    </text>
 
+    <!-- Подпись -->
     <text x="220" y="123" font-size="11"
-          letter-spacing="3">
+          letter-spacing="3" fill="#c8b3e0">
       TOTAL MEMBERS
     </text>
 
-    <path d="M25 138 H415" stroke="#9aa5b4"/>
+    <path d="M25 138 H415"
+          stroke="url(#line)"/>
 
-    <text x="220" y="157" font-size="10">
-      UPDATED: 09.12.2026 17:00 UTC
+    <!-- Время последнего обновления -->
+    <text x="220" y="157" font-size="10"
+          fill="#a58bbf">
+      UPDATED: 09.12.2026 18:23 UTC
     </text>
 
   </g>
