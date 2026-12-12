@@ -75,7 +75,7 @@
     <!-- Количество пользователей -->
     <text x="220" y="98" font-size="48"
           font-weight="bold" fill="url(#number)">
-      1898
+      1908
     </text>
 
     <!-- Подпись -->
@@ -90,7 +90,7 @@
     <!-- Время последнего обновления -->
     <text x="220" y="157" font-size="10"
           fill="#a58bbf">
-      UPDATED: 12.12.2026 07:59 UTC
+      UPDATED: 12.12.2026 09:45 UTC
     </text>
 
   </g>
