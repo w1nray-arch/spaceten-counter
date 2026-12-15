@@ -1,15 +1,70 @@
-
 import json
 import time
 import urllib.request
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
 # ===== НАСТРОЙКИ API =====
 
 API = "https://144.31.192.138/api/v1/people"
+
 LIMIT = 20
 MAX_PAGES = 500
+
+TIMEOUT = 45
+MAX_RETRIES = 4
+RETRY_DELAY = 5
+PAGE_DELAY = 1
+
+# ===== УСТОЙЧИВОЕ ПОДКЛЮЧЕНИЕ =====
+
+def fetch_page(page):
+    url = f"{API}?view=all&q=&page={page}&limit={LIMIT}"
+
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "SpaceTen-Public-Counter/2.0",
+            "Accept": "application/json"
+        }
+    )
+
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            print(f"Page {page}, attempt {attempt}", flush=True)
+
+            with urllib.request.urlopen(
+                request, timeout=TIMEOUT
+            ) as response:
+                return json.load(response)
+
+        except urllib.error.HTTPError as error:
+            if error.code not in (500, 502, 503, 504):
+                raise
+
+            print(f"HTTP error: {error}", flush=True)
+
+            if attempt == MAX_RETRIES:
+                raise
+
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            ConnectionError,
+            json.JSONDecodeError
+        ) as error:
+
+            print(f"Connection error: {error}", flush=True)
+
+            if attempt == MAX_RETRIES:
+                raise
+
+        delay = RETRY_DELAY * (2 ** (attempt - 1))
+
+        print(f"Retry in {delay}s...", flush=True)
+        time.sleep(delay)
+
 
 # ===== ПОДСЧЁТ ПОЛЬЗОВАТЕЛЕЙ =====
 
@@ -17,18 +72,8 @@ def count_users():
     users = set()
 
     for page in range(1, MAX_PAGES + 1):
-        url = f"{API}?view=all&q=&page={page}&limit={LIMIT}"
 
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "SpaceTen-Public-Counter/1.0",
-                "Accept": "application/json"
-            }
-        )
-
-        with urllib.request.urlopen(request, timeout=30) as response:
-            data = json.load(response)
+        data = fetch_page(page)
 
         if not isinstance(data, list):
             raise RuntimeError("Invalid API response")
@@ -42,7 +87,7 @@ def count_users():
             if user.get("id"):
                 users.add(user["id"])
 
-        print(f"Page {page}: {len(users)} users")
+        print(f"Page {page}: {len(users)} users", flush=True)
 
         if len(users) == previous:
             raise RuntimeError("Repeated page")
@@ -50,13 +95,16 @@ def count_users():
         if len(data) < LIMIT:
             return len(users)
 
-        time.sleep(1)
+        time.sleep(PAGE_DELAY)
 
     raise RuntimeError("Page limit reached")
 
 
 count = count_users()
-updated = datetime.now(timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+
+updated = datetime.now(timezone.utc).strftime(
+    "%d.%m.%Y %H:%M UTC"
+)
 
 # ===== MIDNIGHT VIOLET: ПАЛИТРА =====
 
